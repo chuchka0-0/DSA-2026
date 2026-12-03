@@ -34,7 +34,7 @@
     },
     {
       "name": "gcc-debug",
-      "inherits": [ "ninja", "gcc", "debug" ],
+      "inherits": ["ninja", "gcc", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -43,7 +43,7 @@
     },
     {
       "name": "gcc-release",
-      "inherits": [ "ninja", "gcc", "release" ],
+      "inherits": ["ninja", "gcc", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -52,7 +52,7 @@
     },
     {
       "name": "gcc-vcpkg-debug",
-      "inherits": [ "ninja", "gcc", "vcpkg", "debug" ],
+      "inherits": ["ninja", "gcc", "vcpkg", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -61,7 +61,7 @@
     },
     {
       "name": "gcc-vcpkg-release",
-      "inherits": [ "ninja", "gcc", "vcpkg", "release" ],
+      "inherits": ["ninja", "gcc", "vcpkg", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -70,7 +70,7 @@
     },
     {
       "name": "clang-debug",
-      "inherits": [ "ninja", "clang", "debug" ],
+      "inherits": ["ninja", "clang", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -79,7 +79,7 @@
     },
     {
       "name": "clang-release",
-      "inherits": [ "ninja", "clang", "release" ],
+      "inherits": ["ninja", "clang", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -88,7 +88,7 @@
     },
     {
       "name": "clang-vcpkg-debug",
-      "inherits": [ "ninja", "clang", "vcpkg", "debug" ],
+      "inherits": ["ninja", "clang", "vcpkg", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -97,7 +97,7 @@
     },
     {
       "name": "clang-vcpkg-release",
-      "inherits": [ "ninja", "clang", "vcpkg", "release" ],
+      "inherits": ["ninja", "clang", "vcpkg", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -115,7 +115,7 @@
     },
     {
       "name": "homebrew-clang-debug",
-      "inherits": [ "ninja", "homebrew-clang", "debug" ],
+      "inherits": ["ninja", "homebrew-clang", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -124,7 +124,7 @@
     },
     {
       "name": "homebrew-clang-release",
-      "inherits": [ "ninja", "homebrew-clang", "release" ],
+      "inherits": ["ninja", "homebrew-clang", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -133,7 +133,7 @@
     },
     {
       "name": "homebrew-clang-vcpkg-debug",
-      "inherits": [ "ninja", "homebrew-clang", "vcpkg", "debug" ],
+      "inherits": ["ninja", "homebrew-clang", "vcpkg", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -142,7 +142,7 @@
     },
     {
       "name": "homebrew-clang-vcpkg-release",
-      "inherits": [ "ninja", "homebrew-clang", "vcpkg", "release" ],
+      "inherits": ["ninja", "homebrew-clang", "vcpkg", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -156,7 +156,7 @@
     },
     {
       "name": "msvc-debug",
-      "inherits": [ "ninja", "msvc", "debug" ],
+      "inherits": ["ninja", "msvc", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -165,7 +165,7 @@
     },
     {
       "name": "msvc-release",
-      "inherits": [ "ninja", "msvc", "release" ],
+      "inherits": ["ninja", "msvc", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -174,7 +174,7 @@
     },
     {
       "name": "msvc-vcpkg-debug",
-      "inherits": [ "ninja", "msvc", "vcpkg", "debug" ],
+      "inherits": ["ninja", "msvc", "vcpkg", "debug"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -183,7 +183,7 @@
     },
     {
       "name": "msvc-vcpkg-release",
-      "inherits": [ "ninja", "msvc", "vcpkg", "release" ],
+      "inherits": ["ninja", "msvc", "vcpkg", "release"],
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
