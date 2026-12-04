@@ -5,8 +5,8 @@ namespace
 {
     struct stats
     {
-        std::size_t comparison_count = 0;
-        std::size_t copy_count = 0;
+        std::size_t comparison_count{0};
+        std::size_t copy_count{0};
     };
 
     bool isLess(const int &left, const int &right, stats &counts)
@@ -23,8 +23,8 @@ namespace
 
     Node<int> *findSmallestNode(Node<int> *first, const Node<int> *head, stats &counts)
     {
-        Node<int> *smallest = first;
-        for (Node<int> *node = first->link_next; node != head; node = node->link_next)
+        Node<int> *smallest{first};
+        for (Node<int> *node{first->link_next}; node != head; node = node->link_next)
         {
             if (isLess(node->value, smallest->value, counts))
             {
@@ -36,24 +36,24 @@ namespace
 
     stats sortBySelection(std::vector<int> &values)
     {
-        stats counts;
+        stats counts{};
         if (values.size() < 2)
         {
             return counts;
         }
 
-        LinkedList<int> list;
+        LinkedList<int> list{};
         for (const int &value : values)
         {
             list.push_tail(value);
             ++counts.copy_count;
         }
 
-        Node<int> *const head = list.getHeadNode();
-        Node<int> *node = head;
+        Node<int> *const head{list.getHeadNode()};
+        Node<int> *node{head};
         for (int &value : values)
         {
-            Node<int> *const smallest = findSmallestNode(node, head, counts);
+            Node<int> *const smallest{findSmallestNode(node, head, counts)};
             if (smallest != node)
             {
                 swapValues(node->value, smallest->value, counts);
@@ -69,7 +69,7 @@ namespace
     void insertWithGap(std::vector<int> &values, std::size_t position,
                        std::size_t gap, stats &counts)
     {
-        const int value = values[position];
+        const int value{values[position]};
         ++counts.copy_count;
 
         while (position >= gap && isLess(value, values[position - gap], counts))
@@ -85,10 +85,10 @@ namespace
 
     stats sortByShell(std::vector<int> &values)
     {
-        stats counts;
-        for (std::size_t gap = values.size() / 2; gap > 0; gap /= 2)
+        stats counts{};
+        for (std::size_t gap{values.size() / 2}; gap > 0; gap /= 2)
         {
-            for (std::size_t position = gap; position < values.size(); ++position)
+            for (std::size_t position{gap}; position < values.size(); ++position)
             {
                 insertWithGap(values, position, gap, counts);
             }
@@ -101,7 +101,7 @@ namespace
     {
         while (parent < heapSize / 2)
         {
-            std::size_t child = 2 * parent + 1;
+            std::size_t child{2 * parent + 1};
             if (child + 1 < heapSize && isLess(values[child], values[child + 1], counts))
             {
                 ++child;
@@ -118,13 +118,13 @@ namespace
 
     stats sortByHeap(std::vector<int> &values)
     {
-        stats counts;
-        for (std::size_t position = values.size() / 2; position > 0; --position)
+        stats counts{};
+        for (std::size_t position{values.size() / 2}; position > 0; --position)
         {
             siftDown(values, position - 1, values.size(), counts);
         }
 
-        for (std::size_t heapSize = values.size(); heapSize > 1; --heapSize)
+        for (std::size_t heapSize{values.size()}; heapSize > 1; --heapSize)
         {
             swapValues(values.front(), values[heapSize - 1], counts);
             siftDown(values, 0, heapSize - 1, counts);
@@ -144,12 +144,12 @@ namespace
         Sort{"heap", sortByHeap}};
 
     constexpr std::array sizes{1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 25000, 50000};
-    constexpr int randomTrials = 100;
-    constexpr int ascendingTrial = randomTrials;
-    constexpr int descendingTrial = ascendingTrial + 1;
-    constexpr int trialCount = descendingTrial + 1;
-    constexpr std::size_t seed = 42;
-    constexpr int threadCount = 8;
+    constexpr int randomTrials{100};
+    constexpr int ascendingTrial{randomTrials};
+    constexpr int descendingTrial{ascendingTrial + 1};
+    constexpr int trialCount{descendingTrial + 1};
+    constexpr std::size_t seed{42};
+    constexpr int threadCount{8};
 
     using Inputs = std::array<std::vector<int>, trialCount>;
     using SortCounts = std::array<stats, sorts.size()>;
@@ -158,9 +158,9 @@ namespace
     SortCounts measureSorts(const std::vector<int> &input)
     {
         SortCounts counts{};
-        for (std::size_t index = 0; index < sorts.size(); ++index)
+        for (std::size_t index{0}; index < sorts.size(); ++index)
         {
-            std::vector<int> values = input;
+            std::vector<int> values{input};
             counts[index] = sorts[index].run(values);
         }
         return counts;
@@ -168,12 +168,12 @@ namespace
 
     Inputs makeInputs(int size, std::mt19937 &engine)
     {
-        constexpr int minValue = -1000000;
-        constexpr int maxValue = 1000000;
-        std::uniform_int_distribution<int> distribution(minValue, maxValue);
-        Inputs inputs;
+        constexpr int minValue{-1000000};
+        constexpr int maxValue{1000000};
+        std::uniform_int_distribution<int> distribution{minValue, maxValue};
+        Inputs inputs{};
 
-        for (int trial = 0; trial < randomTrials; ++trial)
+        for (int trial{0}; trial < randomTrials; ++trial)
         {
             inputs[trial].resize(static_cast<std::size_t>(size));
             for (int &value : inputs[trial])
@@ -182,11 +182,11 @@ namespace
             }
         }
 
-        auto &ascending = inputs[ascendingTrial];
-        auto &descending = inputs[descendingTrial];
+        auto &ascending{inputs[ascendingTrial]};
+        auto &descending{inputs[descendingTrial]};
         ascending.reserve(static_cast<std::size_t>(size));
         descending.reserve(static_cast<std::size_t>(size));
-        for (int i = 0; i < size; ++i)
+        for (int i{0}; i < size; ++i)
         {
             ascending.push_back(i);
             descending.push_back(size - 1 - i);
@@ -197,6 +197,7 @@ namespace
     TrialCounts measureInputs(const Inputs &inputs)
     {
         TrialCounts counts{};
+        // OpenMP требует канонической формы цикла "var = lb", фигурные скобки здесь недопустимы
 #pragma omp parallel for schedule(static) num_threads(threadCount)
         for (int trial = 0; trial < trialCount; ++trial)
         {
@@ -208,11 +209,11 @@ namespace
     void printMeasurements(int size, std::string_view inputOrder,
                            std::span<const SortCounts> trials)
     {
-        const double divisor = static_cast<double>(trials.size());
-        for (std::size_t index = 0; index < sorts.size(); ++index)
+        const double divisor{static_cast<double>(trials.size())};
+        for (std::size_t index{0}; index < sorts.size(); ++index)
         {
-            double comparisons = 0;
-            double copies = 0;
+            double comparisons{0};
+            double copies{0};
             for (const SortCounts &counts : trials)
             {
                 comparisons += static_cast<double>(counts[index].comparison_count);
@@ -225,13 +226,13 @@ namespace
 
     void runExperiment()
     {
-        std::mt19937 engine(seed);
+        std::mt19937 engine{seed};
         std::println("algorithm,input_order,size,trials,seed,comparisons,copies");
         for (const int size : sizes)
         {
-            const Inputs inputs = makeInputs(size, engine);
-            const TrialCounts counts = measureInputs(inputs);
-            const std::span<const SortCounts> trials = counts;
+            const Inputs inputs{makeInputs(size, engine)};
+            const TrialCounts counts{measureInputs(inputs)};
+            const std::span<const SortCounts> trials{counts};
             printMeasurements(size, "random", trials.first(randomTrials));
             printMeasurements(size, "ascending", trials.subspan(ascendingTrial, 1));
             printMeasurements(size, "descending", trials.subspan(descendingTrial, 1));
