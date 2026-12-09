@@ -5,8 +5,8 @@ namespace
 {
     struct stats
     {
-        std::size_t comparison_count{0}; //счётчик сравнений
-        std::size_t copy_count{0}; // счётчик копирований
+        std::size_t comparison_count{0}; // счётчик сравнений
+        std::size_t copy_count{0};       // счётчик копирований
     };
 
     bool isLess(const int &left, const int &right, stats &counts)
@@ -69,15 +69,20 @@ namespace
     void insertWithGap(std::vector<int> &values, std::size_t position,
                        std::size_t gap, stats &counts)
     {
+        if (!isLess(values[position], values[position - gap], counts))
+        {
+            return;
+        }
+
         const int value{values[position]};
         ++counts.copy_count;
 
-        while (position >= gap && isLess(value, values[position - gap], counts))
+        do
         {
             values[position] = values[position - gap];
             ++counts.copy_count;
             position -= gap;
-        }
+        } while (position >= gap && isLess(value, values[position - gap], counts));
 
         values[position] = value;
         ++counts.copy_count;
