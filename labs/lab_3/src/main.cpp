@@ -5,8 +5,8 @@ namespace
 {
     struct stats
     {
-        std::size_t comparison_count{0};
-        std::size_t copy_count{0};
+        std::size_t comparison_count{0}; //счётчик сравнений
+        std::size_t copy_count{0}; // счётчик копирований
     };
 
     bool isLess(const int &left, const int &right, stats &counts)
